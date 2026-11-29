@@ -1,8 +1,8 @@
 ---
-shfmt_version: 3.13.1
-# https://github.com/mvdan/sh/releases/download/v3.13.1/sha256sums.txt
-shfmt_checksum: fb096c5d1ac6beabbdbaa2874d025badb03ee07929f0c9ff67563ce8c75398b1
+shfmt_version: 3.14.1
+# https://github.com/mvdan/sh/releases/tag/v3.14.1
+shfmt_checksum: 76e77641faa025814b77f153b29796b8e6fa2fca03e0c76a691608b86c7ea7bf
 
-scmpuff_version: 0.6.3
-# https://github.com/mroth/scmpuff/releases/download/v0.6.3/checksums.txt
-scmpuff_checksum: 199a05e0ea0e8390a08ca0b4208ffbdd8c2323e2fd2cc6253a265e5ae0e6f60e
+scmpuff_version: 0.7.0
+# https://github.com/mroth/scmpuff/releases/download/v0.7.0/checksums.txt
+scmpuff_checksum: 174c24e7aa672dbd6da97eb518f83482eefddceb7a483a40d297a11cb0cdb362
