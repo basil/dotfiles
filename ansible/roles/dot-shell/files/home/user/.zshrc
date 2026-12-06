@@ -93,6 +93,8 @@ if [[ -f ~/.zsh/plugins/agkozak-zsh-prompt/agkozak-zsh-prompt.plugin.zsh ]]; the
 	AGKOZAK_PROMPT_CHAR=(❯ ❯ ❮)
 	AGKOZAK_PROMPT_DIRTRIM=0
 	. ~/.zsh/plugins/agkozak-zsh-prompt/agkozak-zsh-prompt.plugin.zsh
+	# Show the short hostname in local sessions too.
+	psvar[1]="@${(%):-%m}"
 fi
 
 # Write iso file to sd card
