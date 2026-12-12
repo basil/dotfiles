@@ -132,8 +132,6 @@ else
 		alias ls='/opt/homebrew/bin/gls --color=auto -AFh'
 	elif [[ -x /usr/gnu/bin/ls ]]; then
 		alias ls='/usr/gnu/bin/ls --color=auto -AFh'
-	elif [[ -x /usr/local/bin/gls ]]; then
-		alias ls='/usr/local/bin/gls --color=auto -AFh'
 	else
 		alias ls='ls -AFh'
 	fi
@@ -145,24 +143,18 @@ else
 		alias grep='/opt/homebrew/bin/ggrep --color=auto'
 	elif [[ -x /usr/gnu/bin/grep ]]; then
 		alias grep='/usr/gnu/bin/grep --color=auto'
-	elif [[ -x /usr/local/bin/ggrep ]]; then
-		alias grep='/usr/local/bin/ggrep --color=auto'
 	fi
 
 	if [[ -x /opt/homebrew/bin/ggrep ]]; then
 		alias egrep='/opt/homebrew/bin/ggrep -E --color=auto'
 	elif [[ -x /usr/gnu/bin/grep ]]; then
 		alias egrep='/usr/gnu/bin/grep -E --color=auto'
-	elif [[ -x /usr/local/bin/ggrep ]]; then
-		alias egrep='/usr/local/bin/ggrep -E --color=auto'
 	fi
 
 	if [[ -x /opt/homebrew/bin/ggrep ]]; then
 		alias fgrep='/opt/homebrew/bin/ggrep -F --color=auto'
 	elif [[ -x /usr/gnu/bin/grep ]]; then
 		alias fgrep='/usr/gnu/bin/grep -F --color=auto'
-	elif [[ -x /usr/local/bin/ggrep ]]; then
-		alias fgrep='/usr/local/bin/ggrep -F --color=auto'
 	fi
 
 	#
@@ -172,7 +164,5 @@ else
 		alias readlink='/opt/homebrew/bin/greadlink'
 	elif [[ -x /usr/gnu/bin/readlink ]]; then
 		alias readlink='/usr/gnu/bin/readlink'
-	elif [[ -x /usr/local/bin/greadlink ]]; then
-		alias readlink='/usr/local/bin/greadlink'
 	fi
 fi

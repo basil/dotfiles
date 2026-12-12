@@ -52,8 +52,6 @@ elif [[ -x /usr/bin/dircolors ]]; then
 	eval "$(/usr/bin/dircolors -b ~/.dircolors)"
 elif [[ -x /usr/gnu/bin/dircolors ]]; then
 	eval "$(/usr/gnu/bin/dircolors -b ~/.dircolors)"
-elif [[ -x /usr/local/bin/gdircolors ]]; then
-	eval "$(/usr/local/bin/gdircolors -b ~/.dircolors)"
 fi
 
 #
