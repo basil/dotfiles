@@ -97,9 +97,9 @@ export SYSTEMD_EDITOR=vim
 #
 # Bun
 #
-if [[ -d ~/.bun ]]; then
-	export BUN_INSTALL="${HOME}/.bun"
-	export PATH="${BUN_INSTALL}/bin:$PATH"
+if [[ -d ~/.bun/bin ]]; then
+	export BUN_INSTALL=~/.bun
+	export PATH=~/.bun/bin:$PATH
 fi
 
 #
@@ -114,6 +114,16 @@ fi
 #
 if [[ -d ~/.npm-global/bin ]]; then
 	export PATH=~/.npm-global/bin:$PATH
+fi
+
+#
+# OmniOS Extra
+#
+if [[ -d /opt/ooce/bin ]]; then
+	export PATH=$PATH:/opt/ooce/bin
+fi
+if [[ -d /opt/ooce/sbin ]]; then
+	export PATH=$PATH:/opt/ooce/sbin
 fi
 
 #
