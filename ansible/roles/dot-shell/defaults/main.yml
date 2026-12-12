@@ -1,8 +1,18 @@
 ---
+# Maps ansible_facts['architecture'] to the architecture name in release assets
+release_archs:
+  x86_64: amd64
+  aarch64: arm64
+release_arch: "{{ release_archs[ansible_facts['architecture']] }}"
+
 shfmt_version: 3.15.0
 # https://github.com/mvdan/sh/releases/tag/v3.15.0
-shfmt_checksum: f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41
+shfmt_checksums:
+  amd64: f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41
+  arm64: 80d76b688845a088c186a33842ab92678de473535e8c4a52a8777d0c69bd435a
 
 scmpuff_version: 0.7.0
 # https://github.com/mroth/scmpuff/releases/download/v0.7.0/checksums.txt
-scmpuff_checksum: 174c24e7aa672dbd6da97eb518f83482eefddceb7a483a40d297a11cb0cdb362
+scmpuff_checksums:
+  amd64: 174c24e7aa672dbd6da97eb518f83482eefddceb7a483a40d297a11cb0cdb362
+  arm64: 0b7dc2252eccefaec70aef9fe44a13261bab69e2bbd162399bd95ca8983ff502
