@@ -41,7 +41,9 @@ setopt SHARE_HISTORY          # Constantly share history between shell instances
 #
 # scmpuff
 #
-[[ -o interactive ]] && eval "$(scmpuff init -s)"
+if [[ -o interactive ]] && (($+commands[scmpuff])); then
+	eval "$(scmpuff init -s)"
+fi
 
 #
 # Alias definitions
@@ -321,4 +323,6 @@ fi
 #
 # bun completions
 #
-[[ -s "${HOME}/.bun/_bun" ]] && source "${HOME}/.bun/_bun"
+if [[ -s "${HOME}/.bun/_bun" ]]; then
+	source "${HOME}/.bun/_bun"
+fi
