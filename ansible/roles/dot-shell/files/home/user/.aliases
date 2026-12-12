@@ -141,19 +141,11 @@ else
 	#
 	if [[ -x /opt/homebrew/bin/ggrep ]]; then
 		alias grep='/opt/homebrew/bin/ggrep --color=auto'
-	elif [[ -x /usr/gnu/bin/grep ]]; then
-		alias grep='/usr/gnu/bin/grep --color=auto'
-	fi
-
-	if [[ -x /opt/homebrew/bin/ggrep ]]; then
 		alias egrep='/opt/homebrew/bin/ggrep -E --color=auto'
-	elif [[ -x /usr/gnu/bin/grep ]]; then
-		alias egrep='/usr/gnu/bin/grep -E --color=auto'
-	fi
-
-	if [[ -x /opt/homebrew/bin/ggrep ]]; then
 		alias fgrep='/opt/homebrew/bin/ggrep -F --color=auto'
 	elif [[ -x /usr/gnu/bin/grep ]]; then
+		alias grep='/usr/gnu/bin/grep --color=auto'
+		alias egrep='/usr/gnu/bin/grep -E --color=auto'
 		alias fgrep='/usr/gnu/bin/grep -F --color=auto'
 	fi
 

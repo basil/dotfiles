@@ -48,10 +48,10 @@ export LESS_TERMCAP_ue=$'\E[0m'        # reset underline
 #
 if [[ -x /opt/homebrew/bin/gdircolors ]]; then
 	eval "$(/opt/homebrew/bin/gdircolors -b ~/.dircolors)"
-elif [[ -x /usr/bin/dircolors ]]; then
-	eval "$(/usr/bin/dircolors -b ~/.dircolors)"
 elif [[ -x /usr/gnu/bin/dircolors ]]; then
 	eval "$(/usr/gnu/bin/dircolors -b ~/.dircolors)"
+elif [[ -x /usr/bin/dircolors ]]; then
+	eval "$(/usr/bin/dircolors -b ~/.dircolors)"
 fi
 
 #
