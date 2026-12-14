@@ -6,6 +6,11 @@
     dest: "{{ ansible_facts['user_dir'] }}/.zsh/plugins/agkozak-zsh-prompt"
     update: true
 
+- git:
+    repo: "https://github.com/agkozak/polyglot.git"
+    dest: "{{ ansible_facts['user_dir'] }}/.bash/plugins/polyglot"
+    update: true
+
 - get_url:
     url: "https://raw.githubusercontent.com/nordtheme/dircolors/develop/src/dir_colors"
     dest: "{{ ansible_facts['user_dir'] }}/.dircolors"
