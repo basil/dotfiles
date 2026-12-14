@@ -98,7 +98,7 @@ elif [[ $BASIL_DOTFILES_KERNEL == "Linux" ]]; then
 		alias pbcopy='xclip -selection clipboard'
 		alias pbpaste='xclip -selection clipboard -o'
 	fi
-	alias xlock='loginctl lock-session'
+	alias wlock='loginctl lock-session'
 fi
 
 #
