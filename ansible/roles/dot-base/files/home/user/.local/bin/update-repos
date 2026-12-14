@@ -1,0 +1,32 @@
+#!/bin/bash -eu
+
+set -o pipefail
+
+while read -r f; do
+	[[ $f == '.' ]] && continue
+	[[ -d "$f/.git" ]] || continue
+	pushd "$f"
+	stats=$(git diff '@{upstream}' --stat)
+	if [[ -n $stats ]]; then
+		echo "$f"
+		git status
+		exit 1
+	fi
+	if ! default_ref=$(git symbolic-ref --quiet refs/remotes/origin/HEAD); then
+		printf 'Could not determine the default branch in %s\n' "$f" >&2
+		git status
+		exit 1
+	fi
+	default_branch=${default_ref#refs/remotes/origin/}
+	git checkout "$default_branch"
+	git pull --ff-only
+	git fetch --tags -f
+	stats=$(git diff '@{upstream}' --stat)
+	if [[ -n $stats ]]; then
+		echo "$f"
+		git status
+		exit 1
+	fi
+	popd >/dev/null
+	echo
+done < <(find . -maxdepth 1 -type d | sort -u)
