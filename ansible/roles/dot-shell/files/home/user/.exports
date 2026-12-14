@@ -92,7 +92,9 @@ fi
 #
 # Better than nano.
 #
-export SYSTEMD_EDITOR=vim
+if [[ $BASIL_DOTFILES_KERNEL == "Linux" ]]; then
+	export SYSTEMD_EDITOR=vim
+fi
 
 #
 # Bun

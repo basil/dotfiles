@@ -20,14 +20,10 @@ alias emacs='emacs -nw'
 alias fd='fd -H'
 alias genpasswd='apg -t -m 12 -M NCL'
 alias incognito='unset HISTFILE'
-if [[ -x /usr/bin/loginctl ]]; then
-	alias logout='loginctl kill-session $XDG_SESSION_ID'
-fi
 alias m2clean='find ~/.m2/repository -name \*SNAPSHOT -type d -print0 | xargs -0 rm -rfv'
 alias mtr='mtr --curses'
 alias nano='nano -dw'
 alias parallel='parallel --citation'
-alias pbmd='wl-paste -t text/html | html2text | unidecode | ws | wl-copy'
 if [[ -x /usr/bin/hexyl ]]; then
 	alias xxd='hexyl'
 fi
@@ -78,10 +74,6 @@ alias lpduplex='lp -o sides=two-sided-long-edge' # Print double-sided
 alias encrypt='gpg -c --force-mdc --cipher-algo TWOFISH'
 alias decrypt='gpg -d'
 
-# Webcam
-alias zoomin='v4l2-ctl -d /dev/video0 --set-ctrl=zoom_absolute=2'
-alias zoomout='v4l2-ctl -d /dev/video0 --set-ctrl=zoom_absolute=1'
-
 # OS-specific aliases
 if [[ $BASIL_DOTFILES_KERNEL == "Darwin" ]]; then
 	alias burn='drutil burn'
@@ -91,14 +83,17 @@ if [[ $BASIL_DOTFILES_KERNEL == "Darwin" ]]; then
 elif [[ $BASIL_DOTFILES_KERNEL == "Linux" ]]; then
 	alias open='xdg-open'
 	alias startw='exec uwsm start default'
+	alias wlock='loginctl lock-session'
+	alias zoomin='v4l2-ctl -d /dev/video0 --set-ctrl=zoom_absolute=2'
+	alias zoomout='v4l2-ctl -d /dev/video0 --set-ctrl=zoom_absolute=1'
 	if [[ -n $WAYLAND_DISPLAY ]]; then
 		alias pbcopy='wl-copy'
+		alias pbmd='wl-paste -t text/html | html2text | unidecode | ws | wl-copy'
 		alias pbpaste='wl-paste'
 	elif [[ -n $DISPLAY ]]; then
 		alias pbcopy='xclip -selection clipboard'
 		alias pbpaste='xclip -selection clipboard -o'
 	fi
-	alias wlock='loginctl lock-session'
 fi
 
 #

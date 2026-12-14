@@ -77,10 +77,10 @@ function calc() {
 }
 
 function myip() {
-	if [[ -x /usr/sbin/ifconfig ]]; then
-		/usr/sbin/ifconfig -a | grep -v inet6 | grep inet | grep -v tunnel | grep -v "127.0.0.1" | awk '{print $2}' | cut -d : -f 2
-	else
+	if [[ $BASIL_DOTFILES_KERNEL == "Linux" ]]; then
 		ip -4 -o addr show scope global | awk '{print $4}' | cut -d / -f 1
+	else
+		ifconfig -a | grep -v inet6 | grep inet | grep -v tunnel | grep -v "127.0.0.1" | awk '{print $2}' | cut -d : -f 2
 	fi
 }
 
